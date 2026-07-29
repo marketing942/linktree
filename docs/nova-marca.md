@@ -3,8 +3,8 @@
 Hoje o projeto serve quatro bios no mesmo deploy, uma por caminho:
 
 ```
-links.cppem.com.br/cppem      links.cppem.com.br/unicive
-links.cppem.com.br/colegio    links.cppem.com.br/everton
+link.cppem.com.br/cppem      link.cppem.com.br/unicive
+link.cppem.com.br/colegio    link.cppem.com.br/everton
 ```
 
 A raiz redireciona para `/cppem`. Slug desconhecido dá 404 — nunca cai na bio
@@ -18,7 +18,7 @@ Adicionar mais uma são **cinco passos**, e o slug é o que costura todos.
 
 Escolha um slug curto, minúsculo, sem acento. Ele é ao mesmo tempo:
 
-1. o caminho da bio — `links.cppem.com.br/<slug>`
+1. o caminho da bio — `link.cppem.com.br/<slug>`
 2. o valor da coluna `Marca` nas três databases do Notion
 3. o seletor do tema — `[data-marca="<slug>"]` no `app/globals.css`
 

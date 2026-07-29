@@ -29,7 +29,7 @@ export type Brand = {
   /**
    * Identificador da marca. É três coisas ao mesmo tempo, e por isso não pode
    * mudar sem trocar as três:
-   *   1. o caminho da bio      → links.cppem.com.br/<slug>
+   *   1. o caminho da bio      → link.cppem.com.br/<slug>
    *   2. o valor da coluna     → "Marca" nas databases do Notion
    *   3. o seletor do tema     → [data-marca="<slug>"] no globals.css
    */

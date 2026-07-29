@@ -130,7 +130,7 @@ const linksCppem: BioLink[] = [
     id: "fallback-indique",
     title: "INDIQUE E GANHE",
     description: "Traga quem estuda com você e seja recompensado.",
-    href: "https://links.cppem.com.br/cppem-indique",
+    href: "https://link.cppem.com.br/cppem-indique",
     cover: "",
     badge: "",
     icon: "estrela",

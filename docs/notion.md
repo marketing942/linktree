@@ -10,7 +10,7 @@ contrato do site oficial:
 - qualquer falha (token errado, id errado, Notion fora do ar, database vazia)
   cai no conteúdo local de `lib/fallback-content.ts` — a bio nunca fica vazia.
 
-Onde ficam: `HUB - TECNOLOGIA → Sistemas SITE → Bio CPPEM (links.cppem.com.br)`,
+Onde ficam: `HUB - TECNOLOGIA → Sistemas SITE → Bio CPPEM (link.cppem.com.br)`,
 ao lado de "Vitrine Site Cppem" e "Vitrine MATERIAIS GRATUITOS SITE".
 
 | Database | Id (já preenchido no `.env.example`) |
@@ -42,10 +42,10 @@ As três databases são compartilhadas pelas quatro bios. A coluna **`Marca`**
 
 | Valor | Bio |
 | --- | --- |
-| `cppem` | links.cppem.com.br/cppem |
-| `colegio` | links.cppem.com.br/colegio |
-| `unicive` | links.cppem.com.br/unicive |
-| `everton` | links.cppem.com.br/everton |
+| `cppem` | link.cppem.com.br/cppem |
+| `colegio` | link.cppem.com.br/colegio |
+| `unicive` | link.cppem.com.br/unicive |
+| `everton` | link.cppem.com.br/everton |
 
 É **multi**-select de propósito: um link que serve mais de uma marca fica numa
 linha só, com as duas marcadas. O WhatsApp da rede, a loja e o supletivo são os

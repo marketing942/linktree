@@ -6,7 +6,7 @@ import type { Brand } from "@/lib/brands";
  * o canonical e a imagem de OG precisam de URL absoluta — e o preview do
  * WhatsApp/Instagram é o primeiro contato de quase todo mundo com a página.
  */
-const bioUrl = process.env.NEXT_PUBLIC_BIO_URL || "https://links.cppem.com.br";
+const bioUrl = process.env.NEXT_PUBLIC_BIO_URL || "https://link.cppem.com.br";
 
 /**
  * Metadata de uma marca. Cada bio tem título, descrição, canonical e imagem de

@@ -7,10 +7,10 @@ Quatro bios no mesmo deploy:
 
 | Bio | Caminho |
 | --- | --- |
-| CPPEM Concursos | `links.cppem.com.br/cppem` |
-| Colégio CPPEM | `links.cppem.com.br/colegio` |
-| Unicive Caruaru | `links.cppem.com.br/unicive` |
-| Prof. Everton Mota | `links.cppem.com.br/everton` |
+| CPPEM Concursos | `link.cppem.com.br/cppem` |
+| Colégio CPPEM | `link.cppem.com.br/colegio` |
+| Unicive Caruaru | `link.cppem.com.br/unicive` |
+| Prof. Everton Mota | `link.cppem.com.br/everton` |
 
 A raiz redireciona para `/cppem`. Slug desconhecido dá 404 — nunca cai na bio
 errada em silêncio.

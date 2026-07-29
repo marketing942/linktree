@@ -7,7 +7,7 @@
 // decide qual está visível. Nada de fetch no cliente.
 //
 // A aba ativa é espelhada no hash da URL para que dê para divulgar
-// `links.cppem.com.br/#provas` num story e a pessoa cair direto na aba certa.
+// `link.cppem.com.br/cppem#provas` num story e a pessoa cair direto na aba certa.
 // ---------------------------------------------------------------------------
 
 import { useRef, useState, useSyncExternalStore } from "react";

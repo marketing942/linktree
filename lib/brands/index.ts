@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // As quatro bios servidas por este projeto.
 //
-//   links.cppem.com.br/cppem     links.cppem.com.br/unicive
-//   links.cppem.com.br/colegio   links.cppem.com.br/everton
+//   link.cppem.com.br/cppem     link.cppem.com.br/unicive
+//   link.cppem.com.br/colegio   link.cppem.com.br/everton
 //
 // As três databases do Notion são COMPARTILHADAS: o que separa o conteúdo de
 // cada bio é a coluna "Marca" (multi-select), cujos valores são exatamente os
