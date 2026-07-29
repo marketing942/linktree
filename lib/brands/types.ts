@@ -48,6 +48,14 @@ export type Brand = {
   background: string;
   /** Recorta a logo em círculo — para foto de pessoa, não para brasão. */
   logoRound?: boolean;
+  /**
+   * Enquadramento da foto redonda, quando o rosto não está no centro do arquivo.
+   *
+   * `scale` amplia e `origin` é o ponto que fica parado durante a ampliação —
+   * então `origin: "45% 0%"` prende a borda de cima e revela só a parte
+   * superior da foto, em vez de recortar no centro e decepar a cabeça.
+   */
+  logoFraming?: { scale: number; origin: string };
   /** Números de credibilidade exibidos no topo. Mantenha 3, ou deixe vazio. */
   stats: Array<{ value: string; label: string }>;
   /**

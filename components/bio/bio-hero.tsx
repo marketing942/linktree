@@ -42,18 +42,37 @@ export default function BioHero({ brand }: { brand: Brand }) {
         />
         {/* `logoRound` é para foto de pessoa, que precisa preencher o disco.
             Brasão continua inteiro e centralizado — recortar come as pontas. */}
-        <Image
-          src={brand.logo.src}
-          alt={brand.logo.alt}
-          width={92}
-          height={92}
-          priority
-          className={
-            brand.logoRound
-              ? "relative size-23 rounded-full object-cover"
-              : "relative size-20 object-contain"
-          }
-        />
+        {brand.logoRound ? (
+          // O recorte redondo mora no wrapper, não na imagem: é ele que corta o
+          // que sobra quando `logoFraming` amplia a foto para achar o rosto.
+          <span className="relative block size-23 overflow-hidden rounded-full">
+            <Image
+              src={brand.logo.src}
+              alt={brand.logo.alt}
+              width={184}
+              height={184}
+              priority
+              className="h-full w-full object-cover"
+              style={
+                brand.logoFraming
+                  ? {
+                      transform: `scale(${brand.logoFraming.scale})`,
+                      transformOrigin: brand.logoFraming.origin,
+                    }
+                  : undefined
+              }
+            />
+          </span>
+        ) : (
+          <Image
+            src={brand.logo.src}
+            alt={brand.logo.alt}
+            width={92}
+            height={92}
+            priority
+            className="relative size-20 object-contain"
+          />
+        )}
       </div>
 
       <h1 className="mt-5 text-3xl leading-none font-bold uppercase tracking-[0.06em] text-white sm:text-4xl">

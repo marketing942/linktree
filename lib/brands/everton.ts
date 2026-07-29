@@ -1,26 +1,41 @@
 import type { Brand } from "@/lib/brands/types";
 
-// Marca pessoal. Diferente das outras três, não existia nenhum projeto dele
-// para tirar identidade — só a foto que o site do CPPEM usa. Por isso:
-//   - a "logo" é a foto, recortada em círculo (`logoRound`);
-//   - a paleta é o dourado militar da landing de captura do CPPEM, emprestado
-//     até existir identidade própria (ver [data-marca="everton"] no globals.css);
-//   - redes e dados legais ficaram vazios em vez de inventados.
+// ---------------------------------------------------------------------------
+// Marca pessoal. Diferente das outras três, não existe um projeto dele para
+// tirar identidade — nome, números e rede vieram direto do cliente.
+//
+// A paleta é o ouro militar, que hoje é o tema base do :root (ver globals.css).
+// O bloco [data-marca="everton"] só ajusta o tratamento da foto de fundo, que é
+// de estúdio e clara.
+// ---------------------------------------------------------------------------
+
 export const everton: Brand = {
   slug: "everton",
   name: "EVERTON MOTA",
-  // TODO: confirmar o @ real dele.
-  handle: "@evertonmota",
-  tagline: "Mentor de aprovados em carreiras policiais.",
-  logo: { src: "/images/logos/everton.webp", alt: "Everton Mota" },
+  handle: "@prof.evertonmota",
+  tagline: "Mentor de futuros policiais.",
+  logo: { src: "/images/logos/logoeverton.jpg", alt: "Professor Everton Mota" },
   logoRound: true,
-  background: "/images/backgrounds/bg-operacional.webp",
-  stats: [],
-  // TODO: preencher com as redes pessoais dele.
-  socials: [],
+  // O rosto dele fica na metade de cima da foto, à esquerda do centro. Sem
+  // enquadramento, o recorte redondo centralizado cortaria a cabeça.
+  logoFraming: { scale: 1.9, origin: "45% 0%" },
+  background: "/images/backgrounds/evertonbg.jpg",
+  stats: [
+    { value: "15", label: "Aprovações" },
+    { value: "MDT", label: "Criador do método" },
+  ],
+  socials: [
+    {
+      key: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/prof.evertonmota/",
+    },
+  ],
+  // TODO: sem WhatsApp próprio confirmado — o botão flutuante já não existe, e
+  // o contato hoje sai pelos links da bio.
   siteUrl: "https://cppem.com.br",
   footer: {
-    description: "Mentoria e direção para quem quer vestir a farda.",
+    description: "Aprovado em 15 concursos e criador do Método MDT. Direção para quem quer vestir a farda.",
     columns: [
       {
         title: "Mentoria",
@@ -41,7 +56,8 @@ export const everton: Brand = {
   },
   seo: {
     title: "Everton Mota — Links Oficiais",
-    description: "Mentoria e direção para concursos policiais. Todos os canais em um só lugar.",
-    ogImage: "/images/logos/everton.webp",
+    description:
+      "Mentor de futuros policiais, aprovado em 15 concursos e criador do Método MDT. Todos os canais em um só lugar.",
+    ogImage: "/images/logos/logoeverton.jpg",
   },
 };

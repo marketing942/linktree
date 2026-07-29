@@ -119,7 +119,9 @@
     position: fixed;
     inset: 0;
     z-index: -3;
-    background-position: center;
+    /* Enquadramento por marca: numa foto em que a pessoa está fora do centro,
+       o corte central do celular a deixaria de fora. */
+    background-position: var(--bio-bg-image-position, center);
     background-size: cover;
     background-repeat: no-repeat;
     /* Opacidade e filtro são por marca: cada projeto trata o próprio fundo de
@@ -775,7 +777,20 @@
 /* Prof. Everton Mota — marca pessoal: dourado militar sobre grafite.
    Paleta emprestada da landing de captura do CPPEM (--gold #AF9256) até a
    identidade própria dele existir. Trocar aqui quando existir. */
-/* Prof. Everton Mota — o bloco ficou vazio de propósito: a marca pessoal dele
-   usa exatamente o ouro militar do CPPEM, que agora É o tema base do :root.
-   Manter cópias das mesmas variáveis aqui só criaria dois lugares para
-   desincronizar. Quando ele tiver identidade própria, é aqui que ela entra. */
+/* Prof. Everton Mota — herda o ouro militar do :root, que é a paleta dele.
+   O que muda aqui é só o fundo: a foto é de estúdio, com parede branca. Na
+   opacidade padrão (70%) ela lavaria a página inteira e o texto claro sumiria.
+   Mesma situação da Unicive: entra baixa, com um véu escuro por cima. */
+[data-marca="everton"] {
+  --bio-bg-image-opacity: 0.38;
+  --bio-bg-image-filter: none;
+  /* Ele está à direita do quadro; no celular o corte central o deixaria de
+     fora. Puxa o enquadramento para o lado dele. */
+  --bio-bg-image-position: 62% center;
+  --bio-scrim: radial-gradient(
+      110% 55% at 50% 0%,
+      color-mix(in srgb, var(--cppem) 12%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.72) 0%, rgba(10, 10, 11, 0.78) 50%, rgba(10, 10, 11, 0.9) 100%);
+}
