@@ -1,0 +1,781 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ---------------------------------------------------------------------------
+   Tema da bio — quatro marcas, uma folha de estilo.
+
+   `:root` é o CPPEM — hoje o ouro militar da plataforma/landing. As outras
+   marcas sobrescrevem só o punhado de variáveis do bloco `[data-marca=…]` no
+   fim deste arquivo.
+
+   Três regras que fazem isso funcionar:
+
+   1. NENHUMA regra abaixo tem cor de marca literal. Todo brilho, borda e sombra
+      derivam de `--cppem` via `color-mix` — trocar a variável repinta a página
+      inteira. Se você escrever um hex de marca aqui, essa peça vai continuar
+      com a cor errada na bio do Colégio.
+   2. Token que DERIVA de `--cppem` não pode ser declarado no `:root`: a
+      substituição de `var()` dentro de custom property acontece onde ela é
+      declarada, então o valor nasceria congelado com o accent do CPPEM e
+      herdaria assim para todas. Esses moram no bloco `[data-marca]`.
+   3. O nome `--cppem` ficou por ser lido em dezenas de regras; leia como
+      "cor de destaque da marca atual", não como "a cor do CPPEM".
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* ── Marca: ouro militar ────────────────────────────────────────────────
+     A paleta da plataforma/landing do CPPEM, no lugar do verde #00FF01 que
+     vinha do site institucional. */
+  --cppem: #af9256; /* marca · ação primária */
+  --cppem-hover: #c9ae7a; /* hover · destaque */
+  --cppem-dark: #8a7040; /* fecho dos gradientes */
+  /* Texto sobre o ouro. Preto do próprio fundo, não #000 puro: o ouro é de
+     luminância média e pede texto escuro — branco em cima dele fica em ~2.8:1,
+     abaixo de qualquer mínimo legível. */
+  --bio-on-accent: #0a0a0b;
+
+  /* ── Fundos, do mais fundo ao mais alto ──
+     #0A0A0B → #111115 → #18181E → #1F1F28. As superfícies vão translúcidas
+     porque ficam sobre a foto de fundo; os valores são as cores da paleta com
+     alfa, não cinzas inventados. */
+  --bio-bg: #0a0a0b;
+  --bio-surface: rgba(24, 24, 30, 0.62);
+  --bio-surface-strong: rgba(17, 17, 21, 0.88);
+  --bio-surface-raised: rgba(31, 31, 40, 0.72);
+
+  /* ── Texto ── */
+  --bio-fg: #e8e4d9;
+  --bio-ink-soft: rgba(232, 228, 217, 0.86);
+  --bio-ink-dim: #8a8678;
+  --bio-ink-faint: #5a5650;
+
+  /* ── Status ──
+     Reservados. Nenhum componente usa ainda; ficam declarados para que um selo
+     de "novo", um aviso ou um estado de erro nasçam na cor certa em vez de um
+     hex solto no meio do JSX. */
+  --bio-success: #5ba87b;
+  --bio-warn: #e8875a;
+  --bio-danger: #dc6060;
+  --bio-info: #5b8af0;
+  --bio-special: #a07bf0;
+
+  /* Tratamento da foto de fundo — valores da landing de captura do CPPEM
+     (captura-cppem, `.bg`): 70% com um toque de contraste. */
+  --bio-bg-image-opacity: 0.7;
+  --bio-bg-image-filter: contrast(1.02);
+  --bio-grid-size: 34px;
+
+  --bio-shadow: rgba(0, 0, 0, 0.55);
+
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-agency);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--bio-border);
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bio-bg);
+    color: var(--bio-fg);
+  }
+
+  ::selection {
+    background-color: var(--cppem);
+    color: var(--bio-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cppem);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ─── Fundo ──────────────────────────────────────────────────────────── */
+
+  .bio-bg-image {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* Opacidade e filtro são por marca: cada projeto trata o próprio fundo de
+       um jeito, e é isso que faz a bio parecer a landing dela. */
+    opacity: var(--bio-bg-image-opacity, 0.55);
+    filter: var(--bio-bg-image-filter, none);
+  }
+
+  .bio-bg-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--bio-scrim), var(--bio-vignette);
+  }
+
+  .bio-bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(to right, var(--bio-grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bio-grid-color) 1px, transparent 1px);
+    background-size: var(--bio-grid-size) var(--bio-grid-size);
+    -webkit-mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+    mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+  }
+
+  /* ─── Coluna central ─────────────────────────────────────────────────── */
+
+  .bio-shell {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding-inline: 1.15rem;
+  }
+
+  /* ─── Marca ──────────────────────────────────────────────────────────── */
+
+  /*
+    Brilho da logo — vai no DISCO (box-shadow circular), não na imagem.
+
+    A tentação é `filter: drop-shadow(...)` na própria <img>, e funciona bem
+    enquanto toda logo tem canal alfa. A do CPPEM não tem: é um WebP lossy, um
+    retângulo preto opaco com o leão dentro. `drop-shadow` deriva a silhueta do
+    alfa, então em vez de contornar o leão ele contornava o RETÂNGULO, e o halo
+    dourado desenhava as quinas do quadrado dentro do círculo.
+
+    No disco o brilho é sempre redondo e não depende de como o arquivo da marca
+    foi exportado.
+  */
+  .bio-logo-glow {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--cppem) 42%, transparent);
+  }
+
+  /* Anel girando atrás da logo. Decorativo: `prefers-reduced-motion` para. */
+  .bio-logo-ring {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      color-mix(in srgb, var(--cppem) 55%, transparent) 70deg,
+      transparent 150deg,
+      transparent 210deg,
+      color-mix(in srgb, var(--cppem) 28%, transparent) 280deg,
+      transparent 360deg
+    );
+    animation: bio-spin 9s linear infinite;
+  }
+
+  @keyframes bio-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .bio-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cppem);
+  }
+
+  .bio-eyebrow::before,
+  .bio-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background-color: var(--cppem);
+    opacity: 0.55;
+  }
+
+  .bio-stat-bar {
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface);
+    backdrop-filter: blur(10px);
+  }
+
+  .bio-stat-divider {
+    background: linear-gradient(180deg, transparent, var(--bio-border), transparent);
+  }
+
+  .bio-social {
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface-raised);
+    color: var(--bio-ink-soft);
+    transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-social:hover {
+      color: var(--bio-on-accent);
+      background-color: var(--cppem);
+      border-color: var(--cppem);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ─── Abas ───────────────────────────────────────────────────────────── */
+
+  .bio-tabs {
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface-strong);
+    backdrop-filter: blur(12px);
+  }
+
+  .bio-tab {
+    position: relative;
+    flex: 1;
+    padding-block: 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bio-ink-dim);
+    transition: color 220ms ease;
+  }
+
+  .bio-tab[data-active="true"] {
+    color: var(--bio-on-accent);
+  }
+
+  /* Pastilha que desliza entre as abas — posicionada por --bio-tab-index. */
+  .bio-tab-indicator {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    width: calc((100% - 0.5rem) / var(--bio-tab-count, 3));
+    background-color: var(--cppem);
+    background-image: linear-gradient(180deg, var(--cppem) 0%, var(--cppem-dark) 100%);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--cppem) 35%, transparent);
+    transform: translateX(calc(100% * var(--bio-tab-index, 0)));
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bio-panel {
+    animation: bio-panel-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes bio-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ─── Botões da bio ──────────────────────────────────────────────────── */
+
+  /* Botão sólido — a ação primária da marca.
+     O gradiente fecha em `--cppem-dark`: é o papel que a paleta dá a esse tom, e
+     dá volume ao botão sem precisar de sombra interna. */
+  .bio-link-primary {
+    background-color: var(--cppem);
+    background-image: linear-gradient(180deg, var(--cppem) 0%, var(--cppem-dark) 100%);
+    color: var(--bio-on-accent);
+    border: 1px solid transparent;
+    box-shadow: 0 14px 40px color-mix(in srgb, var(--cppem) 18%, transparent);
+    transition: background-color 200ms ease, background-image 200ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-link-primary:hover {
+      background-image: linear-gradient(180deg, var(--cppem-hover) 0%, var(--cppem) 100%);
+      background-color: var(--cppem-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 52px color-mix(in srgb, var(--cppem) 26%, transparent);
+    }
+  }
+
+  .bio-link-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Botão padrão — vidro escuro com borda que acende no hover. */
+  .bio-link {
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px var(--bio-shadow);
+    transition: border-color 220ms ease, background-color 220ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-link:hover {
+      border-color: var(--bio-border-hover);
+      background-color: color-mix(in srgb, var(--cppem) 6%, transparent);
+      transform: translateY(-2px);
+      box-shadow: 0 22px 54px var(--bio-shadow), 0 0 38px var(--bio-glow);
+    }
+  }
+
+  .bio-link:active {
+    transform: translateY(0);
+  }
+
+  .bio-link-icon {
+    border: 1px solid color-mix(in srgb, var(--cppem) 28%, transparent);
+    background-color: color-mix(in srgb, var(--cppem) 8%, transparent);
+    color: var(--cppem);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-link:hover .bio-link-icon {
+      background-color: var(--cppem);
+      color: var(--bio-on-accent);
+    }
+  }
+
+  .bio-link-chevron {
+    color: var(--bio-ink-faint);
+    transition: transform 220ms ease, color 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-link:hover .bio-link-chevron,
+    .bio-cover:hover .bio-link-chevron {
+      color: var(--cppem);
+      transform: translateX(3px);
+    }
+  }
+
+  /* ─── Card com capa ──────────────────────────────────────────────────── */
+
+  .bio-cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface-strong);
+    box-shadow: 0 22px 60px var(--bio-shadow);
+    transition: border-color 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-cover:hover {
+      border-color: var(--bio-border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 30px 72px var(--bio-shadow), 0 0 46px var(--bio-glow);
+    }
+
+    .bio-cover:hover .bio-cover-image {
+      transform: scale(1.045);
+    }
+  }
+
+  .bio-cover-image {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bio-cover-veil {
+    background-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.12) 0%,
+      rgba(0, 0, 0, 0.5) 46%,
+      rgba(0, 0, 0, 0.94) 100%
+    );
+  }
+
+  /* Fio verde no topo do card, igual ao do navbar do site. */
+  .bio-cover-rule {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--cppem) 30%, transparent) 12%,
+      var(--cppem) 50%,
+      color-mix(in srgb, var(--cppem) 30%, transparent) 88%,
+      transparent 100%
+    );
+  }
+
+  .bio-badge {
+    border: 1px solid color-mix(in srgb, var(--cppem) 45%, transparent);
+    background-color: rgba(0, 0, 0, 0.72);
+    color: var(--cppem);
+    backdrop-filter: blur(6px);
+    letter-spacing: 0.14em;
+  }
+
+  /* ─── Carrossel infinito ─────────────────────────────────────────────── */
+  /*
+     Mesma técnica dos carrosséis do site oficial (.vitrine-track) e da landing
+     da Unicive (.carousel__track): a faixa contém DUAS metades idênticas e
+     desliza até -50%. No instante em que a animação reinicia, a segunda metade
+     está exatamente onde a primeira começou — a emenda não existe.
+
+     A duração vem do componente, proporcional ao número de tiles, para que a
+     velocidade na tela seja a mesma com 3 ou com 30 fotos.
+  */
+
+  .bio-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .bio-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: bio-marquee-scroll var(--bio-marquee-duration, 40s) linear infinite;
+  }
+
+  /* Segunda faixa correndo ao contrário — quebra a sensação de esteira única. */
+  .bio-marquee-track[data-direcao="reverse"] {
+    animation-direction: reverse;
+  }
+
+  @keyframes bio-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Pausa no hover só onde hover existe. No celular um ":hover" grudado depois
+     do toque deixaria o carrossel parado para sempre. */
+  @media (hover: hover) {
+    .bio-marquee:hover .bio-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  /* ─── Provas sociais ─────────────────────────────────────────────────── */
+
+  .bio-proof {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--bio-border);
+    background-color: var(--bio-surface);
+    box-shadow: 0 16px 40px var(--bio-shadow);
+    transition: border-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .bio-proof:hover {
+      border-color: color-mix(in srgb, var(--cppem) 42%, transparent);
+      transform: translateY(-2px);
+    }
+  }
+
+  .bio-proof-veil {
+    background-image: linear-gradient(
+      180deg,
+      transparent 34%,
+      rgba(0, 0, 0, 0.72) 72%,
+      rgba(0, 0, 0, 0.96) 100%
+    );
+  }
+
+  .bio-proof-tag {
+    background-color: var(--cppem);
+    color: var(--bio-on-accent);
+    letter-spacing: 0.12em;
+  }
+
+  /* ─── Pilares ────────────────────────────────────────────────────────── */
+
+  .bio-pillar {
+    position: relative;
+    border: 1px solid var(--bio-border);
+    border-left-width: 2px;
+    border-left-color: color-mix(in srgb, var(--cppem) 50%, transparent);
+    background-color: var(--bio-surface);
+    backdrop-filter: blur(8px);
+    transition: border-left-color 240ms ease, background-color 240ms ease;
+  }
+
+  @media (hover: hover) {
+    .bio-pillar:hover {
+      border-left-color: var(--cppem);
+      background-color: color-mix(in srgb, var(--cppem) 4%, transparent);
+    }
+  }
+
+  .bio-pillar-number {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--cppem) 45%, transparent);
+    letter-spacing: -0.02em;
+  }
+
+  /* ─── Rodapé ─────────────────────────────────────────────────────────── */
+
+  .bio-footer {
+    border-top: 1px solid var(--bio-border);
+    background-color: rgba(4, 4, 4, 0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .bio-footer-link {
+    color: var(--bio-ink-dim);
+    transition: color 180ms ease;
+  }
+
+  .bio-footer-link:hover {
+    color: var(--cppem);
+  }
+
+  .bio-watermark {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--cppem);
+    line-height: 0.72;
+    opacity: 0.55;
+  }
+
+  .bio-watermark-glow {
+    background-color: var(--cppem);
+    filter: blur(150px);
+    opacity: 0.12;
+  }
+
+  /* ─── WhatsApp flutuante ─────────────────────────────────────────────── */
+
+  .bio-fab {
+    background-color: var(--cppem);
+    color: var(--bio-on-accent);
+    box-shadow: 0 0 34px color-mix(in srgb, var(--cppem) 32%, transparent);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .bio-fab:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  /* ─── Entrada em cascata ─────────────────────────────────────────────── */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bio-rise {
+      opacity: 0;
+      animation: bio-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--bio-delay, 0ms) forwards;
+    }
+  }
+
+  @keyframes bio-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-logo-ring {
+      animation: none;
+    }
+
+    .bio-panel,
+    .bio-rise {
+      animation: none;
+      opacity: 1;
+    }
+
+    .bio-tab-indicator {
+      transition: none;
+    }
+
+    .bio-marquee-track {
+      animation: none;
+    }
+
+    /* Sem animação a faixa vira uma tira estática que esconderia metade das
+       fotos. Devolve o controle para o dedo/scrollbar. */
+    .bio-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   As outras três marcas.
+
+   Aplicado num `div[data-marca]` que envolve a página, não em `:root` — em
+   `:root` a última marca renderizada venceria e as cores vazariam entre as
+   bios. O `<html>` não serve porque ele é do layout raiz, que fica acima do
+   segmento [marca] e não sabe qual bio está sendo servida.
+
+   Cada bloco troca só o essencial: destaque, fundo e as superfícies de vidro.
+   Todo o resto (brilhos, bordas, sombras) acompanha sozinho, por color-mix.
+   --------------------------------------------------------------------------- */
+
+[data-marca] {
+  /* O wrapper carrega a cor de fundo da marca: o <body> é do layout raiz e não
+     conhece a bio atual. */
+  background-color: var(--bio-bg);
+  min-height: 100%;
+
+  /*
+    `isolation: isolate` NÃO é enfeite — sem ele a foto de fundo some.
+
+    As três camadas do fundo são filhas deste wrapper e usam z-index negativo
+    (-3, -2, -1). Um elemento com z-index negativo pinta no passo 2 da ordem de
+    pintura do contexto de empilhamento em que está; o fundo de um descendente
+    em fluxo, como este wrapper, pinta no passo 3 — ou seja, POR CIMA delas.
+
+    Sem contexto próprio, o contexto de referência é a raiz do documento, e o
+    `background-color` opaco aqui de cima cobria a foto inteira. Com `isolate`,
+    o wrapper vira a raiz do contexto: o fundo dele passa a ser o passo 1 e as
+    camadas negativas voltam a pintar acima.
+
+    (Antes do multi-marca este wrapper não existia — as camadas eram irmãs do
+    <main> e o fundo do <body> ia para o canvas, atrás de tudo. O bug nasceu
+    junto com o wrapper.)
+  */
+  isolation: isolate;
+
+  /* ── Tokens derivados do destaque ──────────────────────────────────────
+     Estes moram AQUI, e não no `:root`, por causa de como o CSS substitui
+     `var()` dentro de uma custom property: a substituição acontece no elemento
+     onde a propriedade é DECLARADA, não onde é usada. Declarado no `:root`,
+     `--bio-border: color-mix(… var(--cppem) …)` já nasce com o ouro do CPPEM
+     dentro, e herda esse valor pronto para as outras bios — a sobrescrita de
+     `--cppem` em `[data-marca="colegio"]` chega tarde demais.
+
+     Declarando no mesmo elemento que carrega `--cppem`, cada bio resolve a
+     própria cor. Os blocos por marca, mais específicos, continuam podendo
+     sobrescrever qualquer um destes.
+
+     Bordas: a cor da marca diluída — .18 em repouso, .55 ativa. No CPPEM dá
+     exatamente rgba(175,146,86,.18). */
+  --bio-border: color-mix(in srgb, var(--cppem) 18%, transparent);
+  --bio-border-hover: color-mix(in srgb, var(--cppem) 55%, transparent);
+  --bio-glow: color-mix(in srgb, var(--cppem) 16%, transparent);
+  --bio-grid-color: color-mix(in srgb, var(--cppem) 7%, transparent);
+
+  /* Scrim da landing de captura: dois radiais na cor da marca (topo e base) e
+     um véu escuro fechando embaixo. Lá o dourado era literal; aqui sai de
+     `--cppem`, então cada bio ganha o mesmo desenho na própria cor. */
+  --bio-scrim: radial-gradient(
+      120% 60% at 50% 0%,
+      color-mix(in srgb, var(--cppem) 10%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(90% 60% at 50% 100%, color-mix(in srgb, var(--cppem) 5%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.62) 0%, rgba(10, 10, 11, 0.68) 55%, rgba(10, 10, 11, 0.8) 100%);
+  /* A bio é uma página longa, não um hero de uma tela: a vinheta segura o
+     contraste do texto que fica fora dos cards quando a foto clareia no meio. */
+  --bio-vignette: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* Colégio CPPEM — azul-marinho e dourado, a paleta do site do colégio
+   (MVP-Colegio-CPPEM: --navy-alt #081534, --highlight #c9a227). */
+[data-marca="colegio"] {
+  --cppem: #c9a227;
+  --cppem-hover: #d8b64a;
+  /* Derivado do próprio destaque: sem isto a marca herdaria o ouro escuro do
+     CPPEM no gradiente do botão primário. */
+  --cppem-dark: color-mix(in srgb, var(--cppem) 72%, #000);
+  --bio-bg: #081534;
+  /* --panel #102451 e --vignette-edge #060d1f do site do colégio */
+  --bio-surface: rgba(16, 36, 81, 0.62);
+  --bio-surface-strong: rgba(6, 13, 31, 0.88);
+  font-family: var(--font-rajdhani), sans-serif;
+
+  /* Fundo exatamente como no hero do MVP: foto a 50%, banho de --navy
+     (rgba(14,27,61,.45)) e a vinheta lateral de --vignette-edge fechando as
+     bordas. Sem contraste extra — a foto de sala de aula já é clara. */
+  --bio-bg-image-opacity: 0.5;
+  --bio-bg-image-filter: none;
+  --bio-scrim: linear-gradient(
+      to right,
+      rgba(6, 13, 31, 0.85) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(6, 13, 31, 0.85) 100%
+    ),
+    linear-gradient(0deg, rgba(14, 27, 61, 0.45), rgba(14, 27, 61, 0.45));
+  /* O hero do MVP ocupa uma tela só; a bio rola. Um fecho vertical suave
+     mantém o rodapé legível sem descaracterizar o tratamento. */
+  --bio-vignette: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 55%,
+    rgba(6, 13, 31, 0.55) 100%
+  );
+}
+
+/* Unicive Caruaru — verde e dourado, a paleta da landing de captura
+   (--green-darker #22380f, --green #4f7129, --gold #e3a11b). */
+[data-marca="unicive"] {
+  --cppem: #e3a11b;
+  --cppem-hover: #f3c14f;
+  --cppem-dark: color-mix(in srgb, var(--cppem) 72%, #000);
+  --bio-bg: #22380f;
+  --bio-surface: rgba(52, 80, 26, 0.58);
+  --bio-surface-strong: rgba(29, 36, 16, 0.88);
+  font-family: var(--font-montserrat), sans-serif;
+
+  /* ⚠️ Esta é a única das três que NÃO dá para copiar ao pé da letra.
+     Na landing (captura-unicive) o fundo aparece a 100%, com um scrim BRANCO
+     no topo — porque a página inteira é clara (body #eef1e6, texto escuro).
+     A bio é escura, com texto branco: reproduzir aquilo deixaria a página
+     ilegível. Seria uma inversão de tema, não um ajuste de fundo.
+
+     O meio-termo: opacidade alta o suficiente para o fundo desenhado aparecer
+     de verdade, e um véu no verde da própria marca (--green-darker #22380f)
+     no lugar do branco. */
+  --bio-bg-image-opacity: 0.42;
+  --bio-bg-image-filter: none;
+  --bio-scrim: linear-gradient(
+    180deg,
+    rgba(34, 56, 15, 0.6) 0%,
+    rgba(34, 56, 15, 0.7) 45%,
+    rgba(34, 56, 15, 0.84) 100%
+  );
+  --bio-vignette: radial-gradient(
+    circle at 50% 12%,
+    color-mix(in srgb, var(--cppem) 12%, transparent),
+    transparent 48%
+  );
+}
+
+/* Prof. Everton Mota — marca pessoal: dourado militar sobre grafite.
+   Paleta emprestada da landing de captura do CPPEM (--gold #AF9256) até a
+   identidade própria dele existir. Trocar aqui quando existir. */
+/* Prof. Everton Mota — o bloco ficou vazio de propósito: a marca pessoal dele
+   usa exatamente o ouro militar do CPPEM, que agora É o tema base do :root.
+   Manter cópias das mesmas variáveis aqui só criaria dois lugares para
+   desincronizar. Quando ele tiver identidade própria, é aqui que ela entra. */

@@ -1,0 +1,38 @@
+services:
+  web:
+    # PRODUÇÃO (VPS): usa a imagem pronta do GHCR — a VPS não builda nada.
+    image: ghcr.io/cppemsistemas/links-cppem:latest
+
+    # DEV LOCAL: comente a linha `image` acima e descomente o bloco abaixo.
+    # build:
+    #   context: .
+
+    ports:
+      - "3001:3000"
+
+    environment:
+      # Todas lidas em runtime — trocar qualquer uma aqui não exige rebuild.
+      NOTION_TOKEN: ${NOTION_TOKEN}
+      NOTION_LINKS_DATABASE_ID: ${NOTION_LINKS_DATABASE_ID}
+      NOTION_PROVAS_DATABASE_ID: ${NOTION_PROVAS_DATABASE_ID}
+      NOTION_PILARES_DATABASE_ID: ${NOTION_PILARES_DATABASE_ID}
+      NEXT_PUBLIC_BIO_URL: ${NEXT_PUBLIC_BIO_URL}
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    # Teto de recursos: impede esta bio de sufocar os outros serviços da VPS.
+    # É uma página só, quase toda estática — 192M sobra.
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+          cpus: "0.35"
+        reservations:
+          memory: 64M

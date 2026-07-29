@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.github
+.env
+.env*.local
+docs
+README.md
+AGENTS.md
+CLAUDE.md
+Dockerfile
+compose.yml
