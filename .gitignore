@@ -13,6 +13,8 @@ next-env.d.ts
 # ambiente
 .env
 .env*.local
+# o modelo SEM segredo continua versionado
+!.env.example
 
 # sistema
 .DS_Store
