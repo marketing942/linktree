@@ -121,7 +121,7 @@ function ButtonLink({ link, brand }: { link: BioLink; brand: string }) {
 
       <span className="min-w-0 flex-1">
         <span
-          className={`block truncate text-base leading-tight font-bold uppercase tracking-[0.05em] ${
+          className={`bio-link-title block truncate text-base leading-tight font-bold uppercase tracking-[0.05em] ${
             primary ? "text-black" : "text-white"
           }`}
         >

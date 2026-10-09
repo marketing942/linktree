@@ -1,5 +1,5 @@
 import { GoogleTagManager } from "@next/third-parties/google";
-import { fonteAgencyFB, fonteMontserrat, fonteRajdhani } from "@/services/layout/fonts";
+import { fonteAgencyFB, fonteAnton, fonteInter, fonteMontserrat } from "@/services/layout/fonts";
 import { viewport } from "@/services/layout/metadata";
 import "./globals.css";
 
@@ -17,10 +17,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      // As três variáveis são declaradas aqui; qual delas vale é decidido no
+      // As variáveis são declaradas aqui; qual delas vale é decidido no
       // `[data-marca=…]` do globals.css. O layout raiz não sabe qual bio está
       // sendo servida, então declara todas.
-      className={`h-full antialiased ${fonteAgencyFB.variable} ${fonteRajdhani.variable} ${fonteMontserrat.variable}`}
+      className={`h-full antialiased ${fonteAgencyFB.variable} ${fonteAnton.variable} ${fonteInter.variable} ${fonteMontserrat.variable}`}
     >
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <GoogleTagManager gtmScriptUrl="https://sgtm.cppem.com.br/metrics/" />

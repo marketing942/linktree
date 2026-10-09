@@ -67,6 +67,11 @@
 
   --bio-shadow: rgba(0, 0, 0, 0.55);
 
+  /* Disco atrás da logo e fundo do rodapé. Preto para quem não diz nada; marca
+     de fundo colorido troca no próprio bloco. */
+  --bio-logo-disc: #000;
+  --bio-footer-bg: rgba(4, 4, 4, 0.92);
+
   --radius: 0.625rem;
 }
 
@@ -541,7 +546,7 @@
 
   .bio-footer {
     border-top: 1px solid var(--bio-border);
-    background-color: rgba(4, 4, 4, 0.92);
+    background-color: var(--bio-footer-bg);
     backdrop-filter: blur(12px);
   }
 
@@ -702,41 +707,86 @@
   --bio-vignette: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.42) 100%);
 }
 
-/* Colégio CPPEM — azul-marinho e dourado, a paleta do site do colégio
-   (MVP-Colegio-CPPEM: --navy-alt #081534, --highlight #c9a227). */
-[data-marca="colegio"] {
-  --cppem: #c9a227;
-  --cppem-hover: #d8b64a;
-  /* Derivado do próprio destaque: sem isto a marca herdaria o ouro escuro do
-     CPPEM no gradiente do botão primário. */
-  --cppem-dark: color-mix(in srgb, var(--cppem) 72%, #000);
-  --bio-bg: #081534;
-  /* --panel #102451 e --vignette-edge #060d1f do site do colégio */
-  --bio-surface: rgba(16, 36, 81, 0.62);
-  --bio-surface-strong: rgba(6, 13, 31, 0.88);
-  font-family: var(--font-rajdhani), sans-serif;
+/* Colégio CPPEM — a identidade do site novo do colégio (rebranding 2026,
+   siteColegioCPPEM-Novo/app/globals.css): navy iluminado por azul vivo, com o
+   dourado do brasão como destaque e cor de ação.
 
-  /* Fundo exatamente como no hero do MVP: foto a 50%, banho de --navy
-     (rgba(14,27,61,.45)) e a vinheta lateral de --vignette-edge fechando as
-     bordas. Sem contraste extra — a foto de sala de aula já é clara. */
-  --bio-bg-image-opacity: 0.5;
+   --navy-900 #0a2356 · --navy-950 #06163a · --navy #10307a
+   --blue-500 #2f7ff0 · --blue-700 #1650b0 · --blue-200 #b7d6ff
+   --gold #f2b01e · --gold-300 #ffd36b · --gold-600 #d99a0b */
+[data-marca="colegio"] {
+  --cppem: #f2b01e;
+  --cppem-hover: #ffd36b;
+  --cppem-dark: #d99a0b;
+  /* Texto sobre o dourado: o --navy-950 do `.btn-gold` do site, não o preto. */
+  --bio-on-accent: #06163a;
+  --bio-bg: #06163a;
+  --bio-surface: rgba(16, 48, 122, 0.5);
+  --bio-surface-strong: rgba(6, 22, 58, 0.88);
+  --bio-surface-raised: rgba(22, 80, 176, 0.32);
+  /* O bege quente do :root é do ouro militar; sobre azul ele suja. Branco e
+     --blue-200, como o texto das seções `.surface-night` do site. */
+  --bio-fg: #fff;
+  /* O `color` do <body> já resolveu o --bio-fg do :root; sem repetir aqui o
+     texto herdado continuaria bege. */
+  color: var(--bio-fg);
+  --bio-ink-soft: rgba(255, 255, 255, 0.86);
+  --bio-ink-dim: rgba(183, 214, 255, 0.78);
+  --bio-ink-faint: rgba(183, 214, 255, 0.5);
+  --bio-shadow: rgba(3, 10, 28, 0.6);
+  --bio-logo-disc: #06163a;
+  --bio-footer-bg: rgba(4, 14, 38, 0.92);
+  /* Texto corrido em Inter. Títulos e rótulos trocam de fonte logo abaixo. */
+  font-family: var(--font-inter), sans-serif;
+
+  /* O fundo do site novo não é foto: é a `.surface-night` — luz azul vinda de
+     cima, um resto de dourado no canto de baixo e o degradê de navy. A foto da
+     formatura continua, mas baixa, só como textura por trás da luz. */
+  --bio-bg-image-opacity: 0.26;
   --bio-bg-image-filter: none;
-  --bio-scrim: linear-gradient(
-      to right,
-      rgba(6, 13, 31, 0.85) 0%,
-      transparent 28%,
-      transparent 72%,
-      rgba(6, 13, 31, 0.85) 100%
+  --bio-scrim: radial-gradient(90% 70% at 50% -10%, rgba(47, 127, 240, 0.45), transparent 65%),
+    radial-gradient(
+      50% 60% at 100% 100%,
+      color-mix(in srgb, var(--cppem) 12%, transparent),
+      transparent 70%
     ),
-    linear-gradient(0deg, rgba(14, 27, 61, 0.45), rgba(14, 27, 61, 0.45));
-  /* O hero do MVP ocupa uma tela só; a bio rola. Um fecho vertical suave
-     mantém o rodapé legível sem descaracterizar o tratamento. */
-  --bio-vignette: linear-gradient(
-    180deg,
-    transparent 0%,
-    transparent 55%,
-    rgba(6, 13, 31, 0.55) 100%
-  );
+    linear-gradient(180deg, rgba(10, 35, 86, 0.72), rgba(6, 22, 58, 0.9));
+  /* O degradê acima já fecha a base; uma vinheta por cima apagaria a luz. */
+  --bio-vignette: none;
+  /* A grade da `.surface-night` é branca e larga, não na cor do destaque. */
+  --bio-grid-color: rgba(255, 255, 255, 0.05);
+  --bio-grid-size: 56px;
+}
+
+/* Tipografia do Colégio. Fora de @layer de propósito: precisa valer sobre as
+   classes de peso e de espaçamento que os componentes já carregam.
+
+   Anton onde o site usa título (nome da marca, pilares, números, marca
+   d'água). Ela só tem um peso — sem o 400 fixo o `font-bold` do componente
+   faria o navegador engrossar a letra artificialmente.
+
+   Os números do topo entram aqui também por largura: "1º EF ao 3º EM" em
+   Montserrat quebrava em duas linhas no celular. */
+[data-marca="colegio"] :is(h1, h3, .bio-pillar-number, .bio-watermark, .bio-stat-bar p:first-child) {
+  font-family: var(--font-anton), var(--font-montserrat), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Montserrat onde o site usa subtítulo, botão e etiqueta. Os h2 da bio são
+   rótulos de seção pequenos e espaçados — em Anton virariam um borrão. */
+[data-marca="colegio"]
+  :is(h2, .bio-tab, .bio-link, .bio-link-primary, .bio-cover, .bio-badge, .bio-proof-tag, .bio-stat-bar) {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+/* A Montserrat é bem mais larga que a Rajdhani que estava aqui: no peso e no
+   espaçamento padrão dos botões, um título de 20 letras já cortava em
+   reticências no celular. Semibold, como no site, e sem espaçamento extra. */
+[data-marca="colegio"] .bio-link-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 /* Unicive Caruaru — verde e dourado, a paleta da landing de captura

@@ -1,15 +1,16 @@
 import type { Brand } from "@/lib/brands/types";
 
 // ---------------------------------------------------------------------------
-// Fonte de tudo aqui: MVP-Colegio-CPPEM (`lib/site.ts`, `LandingPillars.tsx`).
-// Nada foi inventado — razão social, CNPJ, credenciamento, endereço e séries
-// atendidas vêm do `siteConfig` daquele projeto.
+// Fonte de tudo aqui: o site do colégio (`lib/site.ts`). Nada foi inventado —
+// razão social, CNPJ, credenciamento, endereço e séries atendidas vêm do
+// `siteConfig` daquele projeto.
 //
 // O CNPJ é o MESMO do CPPEM Concursos: é a mesma pessoa jurídica
 // (CPPEM Colégio e Cursos LTDA), não um erro de cópia.
 //
-// Paleta e tipografia acompanham o site do colégio — azul-marinho #081534 com
-// dourado #c9a227, em Rajdhani. Ver [data-marca="colegio"] no globals.css.
+// Identidade visual: a do site novo (siteColegioCPPEM-Novo, rebranding 2026) —
+// navy iluminado #06163a com dourado #f2b01e, em Anton/Montserrat/Inter, e o
+// brasão novo. Ver [data-marca="colegio"] no globals.css.
 // ---------------------------------------------------------------------------
 
 const whatsapp =
@@ -20,7 +21,7 @@ export const colegio: Brand = {
   name: "COLÉGIO CPPEM",
   handle: "@colegiocppem",
   tagline: "Escola cristã, militarizada e preparatória no centro de Caruaru-PE.",
-  logo: { src: "/images/logos/logo-colegio.webp", alt: "Logo Colégio CPPEM" },
+  logo: { src: "/images/logos/logo-colegio-2026.webp", alt: "Logo Colégio CPPEM" },
   background: "/images/backgrounds/bgcolegio.webp",
   stats: [
     // Todos verificáveis no siteConfig do MVP: séries atendidas, cidade e o ano
@@ -82,6 +83,7 @@ export const colegio: Brand = {
     title: "Colégio CPPEM — Links Oficiais",
     description:
       "Escola cristã, militarizada e preparatória em Caruaru-PE. Matrículas, ambientes e canais de atendimento em um só lugar.",
-    ogImage: "/images/backgrounds/bgcolegio.webp",
+    // A arte 1200×630 do site novo (`public/og-colegio-cppem.jpg` de lá).
+    ogImage: "/images/og/og-colegio.jpg",
   },
 };

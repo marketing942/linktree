@@ -25,7 +25,7 @@ numa linha só. Ver [docs/notion.md](docs/notion.md).
 | --- | --- | --- |
 | Fundo | catálogo deles | foto da marca + grade + brilho na cor dela |
 | Botões | pílula genérica | os mesmos do site oficial da marca |
-| Tipografia | catálogo deles | a fonte de cada marca: Agency FB, Rajdhani, Montserrat |
+| Tipografia | catálogo deles | a fonte de cada marca: Agency FB, Anton/Montserrat/Inter, Montserrat |
 | Logo | recortada em círculo | inteira, dentro de um anel |
 | Prova social | não existe | aba de aprovados e depoimentos |
 | Posicionamento | não existe | aba de pilares (onde a marca tem) |

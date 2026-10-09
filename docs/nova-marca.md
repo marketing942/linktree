@@ -94,12 +94,12 @@ Mais duas opcionais, quando o fundo da marca pede:
 
 ```css
   --bio-bg-image-opacity: 0.22;  /* padrão 0.55 — baixe se o fundo for claro */
-  font-family: var(--font-rajdhani), sans-serif;  /* tipografia da marca */
+  font-family: var(--font-montserrat), sans-serif;  /* tipografia da marca */
 ```
 
 A tipografia é o que mais denuncia bio genérica, e cada marca já tem a sua: o
-CPPEM e o Everton usam Agency FB, o Colégio usa Rajdhani, a Unicive usa
-Montserrat. Para uma fonte nova: declare em `services/layout/fonts.ts`, some a
+CPPEM e o Everton usam Agency FB, o Colégio usa Anton nos títulos, Montserrat
+nos rótulos e Inter no texto, a Unicive usa Montserrat. Para uma fonte nova: declare em `services/layout/fonts.ts`, some a
 variável ao `<html>` em `app/layout.tsx` e aponte o `font-family` aqui.
 
 Duas armadilhas:

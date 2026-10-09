@@ -34,10 +34,11 @@ export default function BioHero({ brand }: { brand: Brand }) {
           arquivo) faz o quadrado desaparecer no disco.
 
           Logo com alfa (Colégio, Unicive) não se importa: o preto fica atrás
-          da transparência do mesmo jeito.
+          da transparência do mesmo jeito. Por isso a cor é um token — marca
+          com alfa pode trocar o disco pela cor do próprio fundo.
         */}
         <span
-          className="bio-logo-glow absolute inset-[2px] rounded-full bg-black"
+          className="bio-logo-glow absolute inset-[2px] rounded-full bg-(--bio-logo-disc)"
           aria-hidden="true"
         />
         {/* `logoRound` é para foto de pessoa, que precisa preencher o disco.
