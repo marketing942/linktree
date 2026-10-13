@@ -36,8 +36,6 @@ export const unicive: Brand = {
   socials: [],
   siteUrl: "https://contato.unicive.cppem.com.br/",
   footer: {
-    description:
-      "Graduação EAD reconhecida pelo MEC, pensada para quem estuda para concurso e precisa do nível superior.",
     columns: [
       {
         title: "Graduação",

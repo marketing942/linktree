@@ -35,7 +35,6 @@ export const everton: Brand = {
   // o contato hoje sai pelos links da bio.
   siteUrl: "https://cppem.com.br",
   footer: {
-    description: "Aprovado em 15 concursos e criador do Método MDT. Direção para quem quer vestir a farda.",
     columns: [
       {
         title: "Mentoria",

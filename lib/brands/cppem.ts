@@ -34,7 +34,6 @@ export const cppem: Brand = {
   whatsappHref: "https://wa.me/558173105354?text=Ol%C3%A1%21%20Vim%20pela%20bio%20do%20CPPEM",
   siteUrl: "https://cppem.com.br",
   footer: {
-    description: "Direcionamento e acompanhamento para Carreiras Policiais.",
     columns: [
       {
         title: "Cursos",

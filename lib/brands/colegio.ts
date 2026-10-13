@@ -22,7 +22,8 @@ export const colegio: Brand = {
   handle: "@colegiocppem",
   tagline: "Escola cristã, militarizada e preparatória no centro de Caruaru-PE.",
   logo: { src: "/images/logos/logo-colegio-2026.webp", alt: "Logo Colégio CPPEM" },
-  background: "/images/backgrounds/bgcolegio.webp",
+  background: "/images/backgrounds/bgcolegio-papel-desktop.webp",
+  backgroundMobile: "/images/backgrounds/bgcolegio-papel-mobile.webp",
   stats: [
     // Todos verificáveis no siteConfig do MVP: séries atendidas, cidade e o ano
     // das matrículas abertas.
@@ -40,12 +41,15 @@ export const colegio: Brand = {
   socials: [
     { key: "whatsapp", label: "WhatsApp", href: whatsapp },
     { key: "instagram", label: "Instagram", href: "https://www.instagram.com/colegiocppem/" },
+    // As três abaixo são as contas do próprio colégio, do `siteConfig.social` do
+    // site dele — não as do CPPEM Concursos. LinkedIn e Facebook estão vazios lá.
+    { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@colegiocppem" },
+    { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@colegiocppem" },
+    { key: "threads", label: "Threads", href: "https://www.threads.com/@colegiocppem" },
   ],
   whatsappHref: whatsapp,
   siteUrl: "https://colegio.cppem.com.br",
   footer: {
-    description:
-      "Do 1º ano do Ensino Fundamental ao 3º ano do Ensino Médio, unindo formação escolar, disciplina e valores cristãos.",
     columns: [
       {
         title: "O Colégio",

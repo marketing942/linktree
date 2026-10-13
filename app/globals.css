@@ -126,6 +126,10 @@
     z-index: -3;
     /* Enquadramento por marca: numa foto em que a pessoa está fora do centro,
        o corte central do celular a deixaria de fora. */
+    /* A imagem chega por variável (ver bio-background.tsx), não por
+       `background-image` inline: inline não aceita media query, e marca com
+       arte vertical própria precisa trocar de arquivo no celular. */
+    background-image: var(--bio-bg-image);
     background-position: var(--bio-bg-image-position, center);
     background-size: cover;
     background-repeat: no-repeat;
@@ -151,6 +155,13 @@
     background-size: var(--bio-grid-size) var(--bio-grid-size);
     -webkit-mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
     mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+  }
+
+  /* Sem arte vertical declarada, a variável mobile repete a principal. */
+  @media (max-width: 640px) {
+    .bio-bg-image {
+      background-image: var(--bio-bg-image-mobile);
+    }
   }
 
   /* ─── Coluna central ─────────────────────────────────────────────────── */
@@ -547,6 +558,14 @@
   .bio-footer {
     border-top: 1px solid var(--bio-border);
     background-color: var(--bio-footer-bg);
+    /* A marca d'água tem line-height menor que a fonte, e a caixa da letra
+       sobra para baixo da linha. Com uma fonte alta como a Anton essa sobra
+       passava do fim do rodapé e esticava a página: aparecia uma tira do fundo
+       depois dele. O corte acontece na borda de baixo, onde não há nada. */
+    overflow-y: clip;
+    /* E a altura da página quase nunca é um número inteiro de pixels: a fração
+       que sobra depois do rodapé mostraria um fio da foto de fundo. */
+    box-shadow: 0 1px 0 var(--bio-footer-bg);
     backdrop-filter: blur(12px);
   }
 
@@ -721,8 +740,10 @@
   /* Texto sobre o dourado: o --navy-950 do `.btn-gold` do site, não o preto. */
   --bio-on-accent: #06163a;
   --bio-bg: #06163a;
-  --bio-surface: rgba(16, 48, 122, 0.5);
-  --bio-surface-strong: rgba(6, 22, 58, 0.88);
+  /* Mais fechada que nas outras bios: sem véu sobre a arte, um card a 50%
+     em cima do papel branco das bordas ficava leitoso. */
+  --bio-surface: rgba(16, 48, 122, 0.8);
+  --bio-surface-strong: rgba(6, 22, 58, 0.9);
   --bio-surface-raised: rgba(22, 80, 176, 0.32);
   /* O bege quente do :root é do ouro militar; sobre azul ele suja. Branco e
      --blue-200, como o texto das seções `.surface-night` do site. */
@@ -739,23 +760,31 @@
   /* Texto corrido em Inter. Títulos e rótulos trocam de fonte logo abaixo. */
   font-family: var(--font-inter), sans-serif;
 
-  /* O fundo do site novo não é foto: é a `.surface-night` — luz azul vinda de
-     cima, um resto de dourado no canto de baixo e o degradê de navy. A foto da
-     formatura continua, mas baixa, só como textura por trás da luz. */
-  --bio-bg-image-opacity: 0.26;
+  /* O fundo é uma arte feita para a bio (papel rasgado, globo, esquadro), com
+     o centro já escuro para o conteúdo. Entra inteira: sem véu, sem vinheta e
+     sem a grade por cima — a arte já traz a própria malha, e qualquer camada
+     a mais só a apagaria. */
+  --bio-bg-image-opacity: 1;
   --bio-bg-image-filter: none;
-  --bio-scrim: radial-gradient(90% 70% at 50% -10%, rgba(47, 127, 240, 0.45), transparent 65%),
-    radial-gradient(
-      50% 60% at 100% 100%,
-      color-mix(in srgb, var(--cppem) 12%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(180deg, rgba(10, 35, 86, 0.72), rgba(6, 22, 58, 0.9));
-  /* O degradê acima já fecha a base; uma vinheta por cima apagaria a luz. */
+  --bio-scrim: none;
   --bio-vignette: none;
-  /* A grade da `.surface-night` é branca e larga, não na cor do destaque. */
-  --bio-grid-color: rgba(255, 255, 255, 0.05);
-  --bio-grid-size: 56px;
+  --bio-grid-color: transparent;
+}
+
+/* A frase de apresentação é o único texto solto, sem card por baixo. No
+   celular a coluna vai quase de borda a borda e as pontas da frase caíam em
+   cima do papel branco. Estreita, ela fica dentro da faixa escura da arte; a
+   sombra cobre o resto enquanto a página rola sobre o fundo fixo. */
+[data-marca="colegio"] header > p {
+  text-shadow: 0 1px 10px var(--bio-bg), 0 0 2px var(--bio-bg);
+  /* Sem isto a coluna estreita deixava "PE." sozinho na última linha. */
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  [data-marca="colegio"] header > p {
+    max-width: 15rem;
+  }
 }
 
 /* Tipografia do Colégio. Fora de @layer de propósito: precisa valer sobre as

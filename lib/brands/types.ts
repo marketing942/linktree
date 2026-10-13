@@ -46,6 +46,12 @@ export type Brand = {
    * Logo redonda/foto de pessoa fica melhor com `logoRound`.
    */
   background: string;
+  /**
+   * Versão vertical do fundo, para o celular. Só para arte desenhada com as
+   * bordas em mente — o corte central de uma arte horizontal as jogaria fora.
+   * Foto comum não precisa: o corte central resolve.
+   */
+  backgroundMobile?: string;
   /** Recorta a logo em círculo — para foto de pessoa, não para brasão. */
   logoRound?: boolean;
   /**
@@ -81,7 +87,6 @@ export type Brand = {
   /** Site principal da marca — usado no rodapé. */
   siteUrl: string;
   footer: {
-    description: string;
     columns: FooterColumn[];
     legalName: string;
     /** Opcional: só preencha com o CNPJ real da entidade daquela marca. */

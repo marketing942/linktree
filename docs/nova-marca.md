@@ -70,6 +70,9 @@ o 404 e o `getBrand` já leem daí — não há mais nenhum lugar para tocar.
 
 - `images/logos/logo-<slug>.webp` — logo original, fundo transparente
 - `images/backgrounds/bg-<slug>.webp` — a foto de fundo
+- opcional: uma versão vertical para o celular, apontada em `backgroundMobile`.
+  Só vale a pena para arte desenhada com as bordas em mente (é o caso do
+  Colégio); foto comum se resolve com o corte central
 - OG: se a marca não tiver arte 1200×630 própria, aponte `seo.ogImage` para a
   logo mesmo — o preview fica pior, mas não fica quebrado
 

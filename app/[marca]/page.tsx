@@ -56,7 +56,7 @@ export default async function BioPage({ params }: Params) {
   // não sabe qual bio está sendo servida.
   return (
     <div data-marca={brand.slug} className="flex min-h-full flex-1 flex-col">
-      <BioBackground image={brand.background} />
+      <BioBackground image={brand.background} imageMobile={brand.backgroundMobile} />
 
       <main className="bio-shell flex-1 pb-16">
         <BioHero brand={brand} />
